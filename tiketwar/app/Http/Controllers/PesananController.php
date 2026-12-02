@@ -9,14 +9,15 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use App\Http\Resources\PesananResource;
 
 class PesananController extends Controller
 {
-    public function index(): View // BARU
-    { // BARU
-        $daftarPesanan = Pesanan::with('konser')->latest()->get(); // BARU
-        return view('pesanan', compact('daftarPesanan')); // BARU
-    } // BARU
+    public function index(): View
+    {
+        $daftarPesanan = Pesanan::with('konser')->latest()->get(); 
+        return view('pesanan', compact('daftarPesanan')); 
+    } 
 
     public function create(Konser $konser): View
     {
@@ -101,4 +102,6 @@ class PesananController extends Controller
         
         return redirect()->route('pesanan.index')->with('success', 'Pesanan dibatalkan dan stok dikembalikan.');
     }
+
+    
 }

@@ -49,4 +49,11 @@ class PesananController extends Controller
             ->setStatusCode(201);
     }
 
+    public function index()
+    {
+        return PesananResource::collection(
+            Pesanan::latest()->get()
+        );
+    }
+
 }
