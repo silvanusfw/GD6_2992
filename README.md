@@ -47,10 +47,12 @@ Jumlah data tetap 3 promotor dan 5 konser karena migrate:fresh menghapus tabel b
    Perintah "php artisan migrate:fresh --seed" akan menghapus seluruh tabel, membuat ulang struktur database, dan menjalankan seeder. Karena AdminSeeder mengambil kata sandi dari variabel ADMIN_PASSWORD pada file .env, akun admin akan kembali menggunakan kata sandi yang tersimpan pada file tersebut. Akibatnya, kata sandi baru yang sebelumnya diubah melalui aplikasi akan hilang dan admin harus menggunakan kata sandi dari .env untuk login kembali.
 
 5. Soal 5:
+   Status 204 No Content digunakan karena proses penghapusan berhasil dilakukan tanpa perlu mengembalikan response body. Server cukup memberikan informasi melalui status HTTP bahwa data berhasil dihapus.
 
+   Konser yang sudah memiliki pesanan tidak boleh dihapus karena data pesanan memiliki hubungan dengan data konser. Penghapusan dapat menyebabkan hilangnya referensi pesanan atau riwayat transaksi serta mengganggu integritas data. Oleh karena itu, penghapusan ditolak dengan status 409 Conflict.
 
 6. Soal 6:
-
+   Pemeriksaan status dilakukan setelah lockForUpdate() agar sistem membaca status terbaru dan mencegah transaksi lain mengubah data pesanan secara bersamaan. Jika pemeriksaan dilakukan sebelum penguncian, beberapa request dapat membaca status yang sama dan lolos validasi secara bersamaan. Hal tersebut dapat menyebabkan race condition, seperti pembatalan ganda dan pengembalian stok lebih dari satu kali. Dengan penguncian baris di dalam transaksi, perubahan data dapat dilakukan secara konsisten.
 
 7. Soal 7:
 
