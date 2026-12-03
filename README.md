@@ -41,7 +41,7 @@ Jumlah data tetap 3 promotor dan 5 konser karena migrate:fresh menghapus tabel b
    Pada pengujian ini, request tanpa token menghasilkan 401, sedangkan token dengan ability konser:baca menghasilkan 403 karena tidak memiliki ability pesanan:baca. Token dengan ability pesanan:baca dapat mengakses endpoint dan menghasilkan status 200 OK.
    
 3. Soal 3:
-   
+   Token yang tidak memiliki waktu kedaluwarsa dapat terus digunakan oleh pihak lain apabila terjadi kebocoran, selama token tersebut belum dicabut dan masih valid. Hal ini memungkinkan pihak yang tidak berwenang mengakses API tanpa mengetahui email dan password pengguna. Dengan memberikan waktu kedaluwarsa, risiko penyalahgunaan dapat dikurangi karena token hanya berlaku dalam jangka waktu tertentu.
 
 4. Soal 4:
 

@@ -25,7 +25,11 @@ class TokenController extends Controller
             return response()->json(['message' => 'Email atau kata sandi salah.',], 401);
         }
 
-        $token = $user->createToken('postman', ['pesanan:baca'])->plainTextToken;
+        $token = $user->createToken(
+                    'postman',
+                    ['pesanan:baca'],
+                    now()->addHour
+                )->plainTextToken;
         
         return response()->json(['token' => $token]);
     }
