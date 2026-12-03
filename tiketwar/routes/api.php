@@ -28,8 +28,9 @@ Route::middleware('auth:sanctum')->group(function () {
         ->name('api.logout');
 
     Route::get('/admin/pesanan', [PesananController::class, 'index'])
+        ->middleware('abilities:pesanan:baca')
         ->name('api.admin.pesanan.index');
 });
 
 Route::post('/login', [TokenController::class, 'store'])
-    ->middleware('throttle:login')->name('api.login'); 
+    ->middleware('throttle:login')->name('api.login');

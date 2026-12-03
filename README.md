@@ -34,9 +34,14 @@ Jumlah data tetap 3 promotor dan 5 konser karena migrate:fresh menghapus tabel b
 
 1. Soal 1: 
    Filter ini aman karena Laravel Query Builder menggunakan mekanisme parameter binding. Nilai kota yang dimasukkan pengguna dipisahkan dari perintah SQL dan diperlakukan sebagai data, bukan sebagai bagian dari perintah SQL. Dengan demikian, input pengguna tidak dapat mengubah struktur query yang dijalankan.
+   
 2. Soal 2:
+   Status 401 Unauthorized terjadi ketika pengguna tidak berhasil diautentikasi, misalnya karena tidak menyertakan token atau menggunakan token yang tidak valid. Sementara itu, status 403 Forbidden terjadi ketika token yang digunakan valid, tetapi tidak memiliki hak akses yang dibutuhkan.
+
+   Pada pengujian ini, request tanpa token menghasilkan 401, sedangkan token dengan ability konser:baca menghasilkan 403 karena tidak memiliki ability pesanan:baca. Token dengan ability pesanan:baca dapat mengakses endpoint dan menghasilkan status 200 OK.
    
 3. Soal 3:
+   
 
 4. Soal 4:
 
