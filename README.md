@@ -55,4 +55,4 @@ Jumlah data tetap 3 promotor dan 5 konser karena migrate:fresh menghapus tabel b
    Pemeriksaan status dilakukan setelah lockForUpdate() agar sistem membaca status terbaru dan mencegah transaksi lain mengubah data pesanan secara bersamaan. Jika pemeriksaan dilakukan sebelum penguncian, beberapa request dapat membaca status yang sama dan lolos validasi secara bersamaan. Hal tersebut dapat menyebabkan race condition, seperti pembatalan ganda dan pengembalian stok lebih dari satu kali. Dengan penguncian baris di dalam transaksi, perubahan data dapat dilakukan secara konsisten.
 
 7. Soal 7:
-
+   Menghitung langsung di database lebih efisien karena aplikasi tidak perlu mengambil dan menyimpan seluruh data pesanan ke dalam memori PHP. Database hanya mengembalikan hasil agregasi yang dibutuhkan sehingga dapat mengurangi penggunaan memori, transfer data, dan beban pemrosesan aplikasi. Pendekatan ini juga lebih sesuai ketika jumlah data pesanan semakin besar.

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\PesananController; 
 use App\Http\Controllers\Api\KonserController; 
 use App\Http\Controllers\Api\TokenController;
+use App\Http\Controllers\Api\LaporanController as ApiLaporanController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -39,6 +40,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::delete('/konser/{konser}', [KonserController::class, 'destroy'])
         ->name('api.konser.destroy');
+
+    Route::get('/admin/laporan', [ApiLaporanController::class, 'index'])
+        ->name('api.admin.laporan.index');
 });
 
 Route::post('/login', [TokenController::class, 'store'])
