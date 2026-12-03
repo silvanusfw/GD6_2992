@@ -44,9 +44,13 @@ Jumlah data tetap 3 promotor dan 5 konser karena migrate:fresh menghapus tabel b
    Token yang tidak memiliki waktu kedaluwarsa dapat terus digunakan oleh pihak lain apabila terjadi kebocoran, selama token tersebut belum dicabut dan masih valid. Hal ini memungkinkan pihak yang tidak berwenang mengakses API tanpa mengetahui email dan password pengguna. Dengan memberikan waktu kedaluwarsa, risiko penyalahgunaan dapat dikurangi karena token hanya berlaku dalam jangka waktu tertentu.
 
 4. Soal 4:
+   Perintah "php artisan migrate:fresh --seed" akan menghapus seluruh tabel, membuat ulang struktur database, dan menjalankan seeder. Karena AdminSeeder mengambil kata sandi dari variabel ADMIN_PASSWORD pada file .env, akun admin akan kembali menggunakan kata sandi yang tersimpan pada file tersebut. Akibatnya, kata sandi baru yang sebelumnya diubah melalui aplikasi akan hilang dan admin harus menggunakan kata sandi dari .env untuk login kembali.
 
 5. Soal 5:
 
+
 6. Soal 6:
 
+
 7. Soal 7:
+
