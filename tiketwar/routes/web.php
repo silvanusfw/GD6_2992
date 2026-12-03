@@ -8,6 +8,7 @@ use App\Http\Controllers\KonserController;
 use App\Http\Controllers\PesananController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AkunController;
 
 /*
     GUIDED 9 (BLADE)
@@ -118,3 +119,14 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 Route::post('/login', [AuthController::class, 'login'])
     ->middleware(['guest', 'throttle'])->name('login.proses');
+
+Route::middleware('auth')->group(function () {
+    
+
+    Route::get('/akun/password', [AkunController::class, 'edit'])
+        ->name('akun.password');
+
+    Route::put('/akun/password', [AkunController::class, 'update'])
+        ->name('akun.password.update');
+
+});
