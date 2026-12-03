@@ -9,9 +9,15 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class KonserController extends Controller
 {
-    Public function index(): AnonymousResourceCollection
+    Public function index(Request $request): AnonymousResourceCollection
     {
-        $daftarKonser = Konser::with('promotor')->orderBy('tanggal')->get();
+        
+        $kota = $request->query('kota');
+
+        $daftarKonser = Konser::with('promotor')
+                        ->when($kota, fn ($q, $nilai) => $q->where('kota', $nilai))
+                        ->get();
+
         return KonserResource::collection($daftarKonser);
     }
     

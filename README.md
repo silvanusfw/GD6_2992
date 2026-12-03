@@ -28,3 +28,20 @@ Modul ini cukup memakai php artisan serve karena project ini berjalan di server 
 ## Jawaban Pertanyaan Seeder
 
 Jumlah data tetap 3 promotor dan 5 konser karena migrate:fresh menghapus tabel beserta data sebelumnya, lalu membuatnya kembali. Setelah itu, --seed mengisi ulang data yang sama, sehingga jumlahnya tidak bertambah.
+
+
+## JAWABAN UNGUIDED 8
+
+1. Soal 1: 
+   Filter ini aman karena Laravel Query Builder menggunakan mekanisme parameter binding. Nilai kota yang dimasukkan pengguna dipisahkan dari perintah SQL dan diperlakukan sebagai data, bukan sebagai bagian dari perintah SQL. Dengan demikian, input pengguna tidak dapat mengubah struktur query yang dijalankan.
+2. Soal 2:
+   
+3. Soal 3:
+
+4. Soal 4:
+
+5. Soal 5:
+
+6. Soal 6:
+
+7. Soal 7:
