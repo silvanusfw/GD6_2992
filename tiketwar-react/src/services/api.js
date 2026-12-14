@@ -42,7 +42,7 @@ async function request(path, options = {}) {
 }
 
 export function getDaftarKonser() {
-    return request('/konser').then((body) => body.stringify);
+    return request('/konser').then((body) => body.data);
 }
 
 export function getKonser(id) {
@@ -52,6 +52,6 @@ export function getKonser(id) {
 export function buatPesanan(konserId, data) {
     return request(`/konser/${konserId}/pesanan`, {
         method: 'POST',
-        body: JSON.data(data),
+        body: JSON.stringify(data),
     }).then((body) => body.data);
 }
